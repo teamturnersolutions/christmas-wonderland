@@ -1,0 +1,12 @@
+.env
+node_modules/
+dist/
+dev-dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+backups/
+frontend/public/pwa-*.png
+frontend/public/maskable-*.png
+frontend/public/apple-touch-*.png
+frontend/public/favicon.ico
