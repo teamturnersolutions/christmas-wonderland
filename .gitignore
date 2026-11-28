@@ -10,3 +10,4 @@ frontend/public/pwa-*.png
 frontend/public/maskable-*.png
 frontend/public/apple-touch-*.png
 frontend/public/favicon.ico
+*.crt
