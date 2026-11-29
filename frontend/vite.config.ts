@@ -29,8 +29,14 @@ export default defineConfig({
       workbox: {
         navigateFallback: '/index.html',
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
-        navigateFallbackDenylist: [/^\/api\//],
+        navigateFallbackDenylist: [/^\/api\//, /^\/models\//],
         runtimeCaching: [
+          {
+            // Blender models: always check for a newer export, fall back to cache offline.
+            urlPattern: /\/models\//,
+            handler: 'NetworkFirst',
+            options: { cacheName: 'cw-models', networkTimeoutSeconds: 4, cacheableResponse: { statuses: [200] } },
+          },
           {
             // Photos are immutable once stored: cache for offline scrapbook viewing.
             urlPattern: /\/api\/v1\/media\//,
@@ -47,5 +53,5 @@ export default defineConfig({
       },
     }),
   ],
-  server: { proxy: { '/api': { target: 'http://localhost:8000', changeOrigin: true } } },
+  server: { proxy: { '/api': { target: 'http://localhost:8000', changeOrigin: true }, '/models': { target: 'https://localhost', secure: false, changeOrigin: true } } },
 })

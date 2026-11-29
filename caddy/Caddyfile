@@ -33,7 +33,7 @@ http:// {
 		X-Frame-Options "DENY"
 		Referrer-Policy "same-origin"
 		Permissions-Policy "camera=(self), microphone=(), geolocation=()"
-		Content-Security-Policy "default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; frame-ancestors 'none'"
+		Content-Security-Policy "default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:; worker-src 'self'; frame-ancestors 'none'"
 		-Server
 	}
 
@@ -41,6 +41,13 @@ http:// {
 		reverse_proxy api:8000 {
 			flush_interval -1
 		}
+	}
+
+	# Blender exports, served live from ./assets/models (no rebuild needed). Missing files are real 404s.
+	handle_path /models/* {
+		root * /srv-models
+		header Cache-Control "no-cache"
+		file_server
 	}
 
 	handle {

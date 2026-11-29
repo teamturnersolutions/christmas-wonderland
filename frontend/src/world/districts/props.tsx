@@ -111,7 +111,7 @@ export function Smoke({ position, count = 5 }: { position: V3; count?: number })
     })
   })
   return (
-    <group position={position}>
+    <group name="Smoke" userData={{ exportAsEmpty: true }} position={position}>
       {Array.from({ length: count }, (_, i) => (
         <mesh key={i} ref={(m) => { puffs.current[i] = m }} geometry={GEO.sphereLo} material={smokeMaterial} />
       ))}
@@ -247,7 +247,7 @@ export function ChristmasTree({ position = [0, 0, 0], scale = 1, tiers = 5, seed
       ))}
       {layout.bulbs.map((items, i) => <Instanced key={i} items={items} geometry={GEO.sphereLo} material={bulbMaterial(BULB_COLORS[i], i)} />)}
       <Instanced items={layout.photos} geometry={GEO.box} material={lambert('#fffaf0')} />
-      <mesh ref={star} geometry={starGeometry()} material={basic('#ffd65a')} position-y={layout.top + 0.35} />
+      <mesh ref={star} name="Spin_Y_Star" geometry={starGeometry()} material={basic('#ffd65a')} position-y={layout.top + 0.35} />
       <Glow position={[0, layout.top + 0.35, 0]} size={4} color="#ffd65a" phase={1} />
     </group>
   )

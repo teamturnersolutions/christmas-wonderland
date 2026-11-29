@@ -4,6 +4,8 @@ import * as THREE from 'three'
 import { DISTRICTS, districtRotation, type District, type DistrictId } from './registry'
 import { GEO, basic, ice, lambert, mapped, stripes } from '../materials'
 import { useEnv } from '../types'
+import { ModelSlot } from '../assets/ModelSlot'
+import { modelUrl, type ModelManifest } from '../assets/manifest'
 import { Bench, CandyCane, ChristmasTree, Glow, House, Present, Sign, Sled, Smoke, Snowman, Window } from './props'
 
 /** Taps that moved more than this many pixels were drags (camera pans), not selections. */
@@ -15,8 +17,8 @@ export function isTap(e: ThreeEvent<MouseEvent>) {
 
 const RING_SIZE: Partial<Record<DistrictId, number>> = { plaza: 9.6, elfis_hideout: 3.6, memory_tree: 4.2, winter_forest: 4.5 }
 
-function Interactive({ district, selected, onSelect, children }: {
-  district: District; selected: boolean; onSelect: (id: DistrictId) => void; children: ReactNode
+function Interactive({ district, selected, onSelect, modelUrl: url, children }: {
+  district: District; selected: boolean; onSelect: (id: DistrictId) => void; modelUrl: string | null; children: ReactNode
 }) {
   const group = useRef<THREE.Group>(null!)
   const ring = useRef<THREE.Mesh>(null!)
@@ -43,9 +45,9 @@ function Interactive({ district, selected, onSelect, children }: {
         onPointerOver={(e) => { e.stopPropagation(); hover.current = true; document.body.style.cursor = 'pointer' }}
         onPointerOut={() => { hover.current = false; document.body.style.cursor = '' }}
       >
-        <group rotation-y={district.turn ?? 0}>{children}</group>
+        <ModelSlot url={url} fallback={<group name={`district:${district.id}`} rotation-y={district.turn ?? 0}>{children}</group>} />
       </group>
-      <mesh ref={ring} geometry={GEO.ring} material={selectionMaterial} scale={RING_SIZE[district.id] ?? 6} rotation-x={-Math.PI / 2} position-y={0.05} />
+      <mesh ref={ring} userData={{ noExport: true }} geometry={GEO.ring} material={selectionMaterial} scale={RING_SIZE[district.id] ?? 6} rotation-x={-Math.PI / 2} position-y={0.05} />
     </group>
   )
 }
@@ -106,7 +108,7 @@ function ToyFactory() {
           <Smoke position={[0, 3.3, 0]} count={i ? 4 : 6} />
         </group>
       ))}
-      <group ref={gear} position={[2.3, 3.0, 2.06]}>
+      <group ref={gear} name="Spin_Z_Gear" position={[2.3, 3.0, 2.06]}>
         <mesh geometry={GEO.torus} material={lambert('#f2c14e')} scale={0.42} />
         {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
           <mesh key={i} geometry={GEO.box} material={lambert('#f2c14e')} scale={[0.14, 0.2, 0.1]}
@@ -214,7 +216,7 @@ function ElfisHideout() {
       {[0.4, 1.6, 2.8, 4.1, 5.3].map((a) => (
         <mesh key={a} geometry={GEO.sphereLo} material={lambert('#fff8f0')} scale={0.13} position={[Math.cos(a) * 1.35, 2.55, Math.sin(a) * 1.35]} />
       ))}
-      <group ref={bell} position={[0, 3.75, 0]}>
+      <group ref={bell} name="Swing_Bell" position={[0, 3.75, 0]}>
         <mesh geometry={GEO.sphere} material={basic('#ffd65a')} scale={0.2} position-y={-0.15} />
       </group>
       <Glow position={[0, 3.6, 0]} size={2.2} color="#ffd65a" phase={2} />
@@ -248,7 +250,9 @@ function MemoryTree({ count }: { count: number }) {
   )
 }
 
-export function Districts({ selected, onSelect, memoryCount }: { selected: DistrictId | null; onSelect: (id: DistrictId) => void; memoryCount: number }) {
+export function Districts({ selected, onSelect, memoryCount, manifest }: {
+  selected: DistrictId | null; onSelect: (id: DistrictId) => void; memoryCount: number; manifest: ModelManifest
+}) {
   const scene = (id: DistrictId) => {
     switch (id) {
       case 'plaza': return <Plaza />
@@ -265,7 +269,7 @@ export function Districts({ selected, onSelect, memoryCount }: { selected: Distr
   return (
     <>
       {DISTRICTS.map((d) => (
-        <Interactive key={d.id} district={d} selected={selected === d.id} onSelect={onSelect}>{scene(d.id)}</Interactive>
+        <Interactive key={d.id} district={d} selected={selected === d.id} onSelect={onSelect} modelUrl={modelUrl(manifest, `districts/${d.id}.glb`)}>{scene(d.id)}</Interactive>
       ))}
     </>
   )

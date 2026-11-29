@@ -67,7 +67,7 @@ export function Ground({ forestCount }: { forestCount: number }) {
   }, [streets, forestCount])
 
   return (
-    <group>
+    <group name="ground">
       <mesh geometry={GEO.plane} material={lambert('#eef4fa')} scale={[140, 140, 1]} rotation-x={-Math.PI / 2} receiveShadow />
       {/* cobbled plaza with a walking ring around the tree */}
       <mesh geometry={GEO.circle} material={lambert('#cfd8e3')} scale={PLAZA_R} rotation-x={-Math.PI / 2} position-y={0.01} receiveShadow />

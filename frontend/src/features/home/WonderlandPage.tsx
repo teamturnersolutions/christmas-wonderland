@@ -1,8 +1,9 @@
 import { Component, Suspense, lazy, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { api } from '../../api/client'
 import { useWorld } from '../../config/worldStore'
 import { WorldFallback } from '../../fallback/WorldFallback'
+import { useModelManifest } from '../../world/assets/manifest'
 import type { Focus } from '../../world/camera/CameraRig'
 import { DISTRICTS, DISTRICT_BY_ID, type DistrictId } from '../../world/districts/registry'
 import { detectTier, getQualityPref, hasWebGL, lowerTier, setQualityPref, type QualityPref, type Tier } from '../../world/quality'
@@ -52,6 +53,10 @@ export default function WonderlandPage() {
   const [focus, setFocus] = useState<Focus>(() => focusOn('plaza', 0))
   const [memoryCount, setMemoryCount] = useState(0)
   const [showHelp, setShowHelp] = useState(() => !localStorage.getItem('cw.worldHelpSeen'))
+  const [params] = useSearchParams()
+  const exportMode = params.has('export')
+  // ?live=1 re-checks for new Blender exports every few seconds (handy while editing models).
+  const manifest = useModelManifest(params.has('live'))
 
   useEffect(() => {
     api.get<{ entries: unknown[] }>('/memories').then((r) => setMemoryCount(r.entries.length)).catch(() => {})
@@ -97,6 +102,8 @@ export default function WonderlandPage() {
             simulation={simulation}
             atmosphere={atmosphere}
             memoryCount={memoryCount}
+            manifest={exportMode ? { files: {} } : manifest}
+            exportMode={exportMode}
             focus={focus}
             selectedDistrict={selection?.kind === 'district' ? selection.id : null}
             selectedElf={selection?.kind === 'elf' ? selection.id : null}

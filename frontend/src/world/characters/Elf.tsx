@@ -98,17 +98,19 @@ export function Elf({ agent, sim, selected, onSelect }: ElfProps) {
   return (
     <group
       ref={root}
+      name={elfis ? 'character:elfis' : `character:elf_${agent.archetype}`}
+      userData={{ agentId: agent.id }}
       scale={elfis ? 1.15 : look.scale}
       onClick={(e) => { if (!isTap(e)) return; e.stopPropagation(); onSelect(agent) }}
       onPointerOver={(e) => { e.stopPropagation(); document.body.style.cursor = 'pointer' }}
       onPointerOut={() => { document.body.style.cursor = '' }}
     >
-      {selected && <mesh geometry={GEO.ring} material={basic('#f2c14e')} scale={0.45} rotation-x={-Math.PI / 2} position-y={0.03} />}
+      {selected && <mesh userData={{ noExport: true }} geometry={GEO.ring} material={basic('#f2c14e')} scale={0.45} rotation-x={-Math.PI / 2} position-y={0.03} />}
       {/* invisible, larger hit target so small elves are easy to tap */}
-      <mesh geometry={GEO.cylLo} scale={[0.35, 1.3, 0.35]} position-y={0.65} visible={false} />
-      <group ref={body}>
+      <mesh userData={{ noExport: true }} geometry={GEO.cylLo} scale={[0.35, 1.3, 0.35]} position-y={0.65} visible={false} />
+      <group ref={body} name="Body">
         {[[-0.085, legL], [0.085, legR]].map(([x, ref]) => (
-          <group key={x as number} ref={ref as React.RefObject<THREE.Group>} position={[x as number, 0.34, 0]}>
+          <group key={x as number} name={(x as number) < 0 ? 'LegL' : 'LegR'} ref={ref as React.RefObject<THREE.Group>} position={[x as number, 0.34, 0]}>
             <mesh geometry={GEO.cylLo} material={stocking()} scale={[0.062, 0.3, 0.062]} position-y={-0.16} />
             <mesh geometry={GEO.sphereLo} material={lambert(elfis ? '#1f7a4d' : look.shoe)} scale={[0.075, 0.055, 0.13]} position={[0, -0.31, 0.04]} />
             <mesh geometry={GEO.coneLo} material={lambert(elfis ? '#1f7a4d' : look.shoe)} scale={[0.03, 0.08, 0.03]} position={[0, -0.27, 0.17]} rotation-x={0.9} />
@@ -123,20 +125,20 @@ export function Elf({ agent, sim, selected, onSelect }: ElfProps) {
         {look.scarf && !elfis && <mesh geometry={GEO.torus} material={lambert(look.scarf)} scale={[0.15, 0.15, 0.2]} position-y={0.8} rotation-x={Math.PI / 2} />}
 
         {[[-0.19, armL], [0.19, armR]].map(([x, ref]) => (
-          <group key={x as number} ref={ref as React.RefObject<THREE.Group>} position={[x as number, 0.72, 0]} rotation-z={(x as number) > 0 ? -0.12 : 0.12}>
+          <group key={x as number} name={(x as number) < 0 ? 'ArmL' : 'ArmR'} ref={ref as React.RefObject<THREE.Group>} position={[x as number, 0.72, 0]} rotation-z={(x as number) > 0 ? -0.12 : 0.12}>
             <mesh geometry={GEO.cylLo} material={lambert(elfis ? '#c8102e' : look.sleeve)} scale={[0.05, 0.28, 0.05]} position-y={-0.14} />
             <mesh geometry={GEO.sphereLo} material={skin} scale={0.052} position-y={-0.3} />
             {(x as number) > 0 && !elfis && look.tool && <group ref={tool} position={[0, -0.32, 0]}><ToolMesh tool={look.tool} /></group>}
           </group>
         ))}
 
-        <group ref={carry} position={[0, 0.62, 0.3]} visible={false}>
+        <group ref={carry} name="CarryGift" position={[0, 0.62, 0.3]} visible={false}>
           <mesh geometry={GEO.box} material={lambert('#c8102e')} scale={0.3} />
           <mesh geometry={GEO.box} material={lambert('#f2c14e')} scale={[0.31, 0.31, 0.06]} />
           <mesh geometry={GEO.box} material={lambert('#f2c14e')} scale={[0.06, 0.31, 0.31]} />
         </group>
 
-        <group ref={head} position-y={0.94}>
+        <group ref={head} name="Head" position-y={0.94}>
           <mesh geometry={GEO.sphere} material={skin} scale={0.17} castShadow />
           <mesh geometry={GEO.sphereLo} material={lambert(elfis ? '#2fae4f' : look.hair)} scale={[0.17, 0.15, 0.15]} position={[0, 0.04, -0.045]} />
           <group ref={details}>

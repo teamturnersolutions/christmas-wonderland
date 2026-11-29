@@ -11,10 +11,10 @@ function memo<T extends THREE.Material>(key: string, make: () => T): T {
   return m
 }
 
-export const lambert = (color: string) => memo(`l:${color}`, () => new THREE.MeshLambertMaterial({ color }))
-export const basic = (color: string) => memo(`b:${color}`, () => new THREE.MeshBasicMaterial({ color }))
-export const mapped = (key: string, map: THREE.Texture) => memo(`m:${key}`, () => new THREE.MeshLambertMaterial({ map }))
-export const ice = memo('ice', () => new THREE.MeshStandardMaterial({ color: '#bfe3f5', roughness: 0.12, metalness: 0.15 }))
+export const lambert = (color: string) => memo(`l:${color}`, () => new THREE.MeshLambertMaterial({ color, name: `Paint ${color}` }))
+export const basic = (color: string) => memo(`b:${color}`, () => new THREE.MeshBasicMaterial({ color, name: `Light ${color}` }))
+export const mapped = (key: string, map: THREE.Texture) => memo(`m:${key}`, () => new THREE.MeshLambertMaterial({ map, name: `Texture ${key}` }))
+export const ice = memo('ice', () => new THREE.MeshStandardMaterial({ color: '#bfe3f5', roughness: 0.12, metalness: 0.15, name: 'Ice' }))
 
 export const GEO = {
   box: new THREE.BoxGeometry(1, 1, 1),
@@ -158,7 +158,8 @@ export const BULB_COLORS = ['#ff3b4e', '#ffd36b', '#5dff8a', '#6bc8ff', '#fff3d6
 
 export const bulbMaterial = (color: string, phase = 0) =>
   memo(`bulb:${color}:${phase}`, () => {
-    const m = new THREE.MeshBasicMaterial({ color })
+    const m = new THREE.MeshBasicMaterial({ color, name: `Bulb ${color}` })
+    m.userData.base = color
     twinkles.push({ mat: m, base: new THREE.Color(color), phase, kind: 'bulb', strength: 1 })
     return m
   })
@@ -166,12 +167,13 @@ export const bulbMaterial = (color: string, phase = 0) =>
 export const glowMaterial = (color: string, kind: 'glow' | 'lamp' = 'glow', phase = 0, strength = 1) =>
   memo(`glow:${color}:${kind}:${phase}:${strength}`, () => {
     const m = new THREE.SpriteMaterial({ map: glowTexture(), color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })
+    m.userData = { glow: color, kind, strength }
     twinkles.push({ mat: m, base: new THREE.Color(color), phase, kind, strength })
     return m
   })
 
-export const windowMaterial = new THREE.MeshLambertMaterial({ color: '#4a3418', emissive: '#ffbf5e', emissiveIntensity: 1 })
-export const lanternMaterial = basic('#ffd88a')
+export const windowMaterial = new THREE.MeshLambertMaterial({ color: '#4a3418', emissive: '#ffbf5e', emissiveIntensity: 1, name: 'Window' })
+export const lanternMaterial = memo('lantern', () => new THREE.MeshBasicMaterial({ color: '#ffd88a', name: 'Lantern' }))
 
 export function updateLights(t: number, night: number, xmas: number) {
   windowMaterial.emissiveIntensity = 0.25 + night * 0.95

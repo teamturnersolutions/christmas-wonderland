@@ -35,3 +35,7 @@
 - **Performance:** quality tiers (auto-detected, user override, auto-downgrade on low FPS), instanced forest/bulbs, shared materials, GPU snow, zoom-based detail hiding, renders pause when the tab is hidden.
 - **Resilience:** no WebGL / renderer crash / lost GPU context → 2D district map with the same links.
 - **Verified:** headless Chromium (software WebGL) screenshots on desktop and mobile; 10 frontend unit tests.
+## Blender pipeline (done 2026-11-28)
+- GLB export of the built-in world (`scripts/export-procedural.ps1`), Blender source files + previews (`scripts/blender-setup.ps1`), Wonderland Tools add-on (Export to Wonderland), live `/models` folder with manifest and `?live=1` auto-refresh, per-district/ground overrides with built-in fallback. See [ASSETS.md](ASSETS.md).
+- Verified: 20 assets exported, 19 .blend files + layout built in Blender 5.3, Blender export -> app round trip (Elfis's Hideout).
+- Not yet: loading character GLBs (needs rigged elves, Phase 3).

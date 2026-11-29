@@ -1,6 +1,9 @@
 import { PerformanceMonitor } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
+import { ExportHook } from './assets/ExportHook'
+import { ModelSlot } from './assets/ModelSlot'
+import { modelUrl, type ModelManifest } from './assets/manifest'
 import { CameraRig, type Focus } from './camera/CameraRig'
 import { Population } from './characters/Population'
 import { Districts } from './districts/Districts'
@@ -18,6 +21,9 @@ export interface WorldCanvasProps {
   simulation: SimParams
   atmosphere: AtmosphereParams
   memoryCount: number
+  manifest: ModelManifest
+  /** Export the procedural world as GLB files (used by scripts/export-procedural.ps1). */
+  exportMode: boolean
   focus: Focus
   selectedDistrict: DistrictId | null
   selectedElf: number | null
@@ -61,8 +67,9 @@ export default function WorldCanvas(p: WorldCanvasProps) {
         <PerformanceMonitor onDecline={p.onDecline} flipflops={3} />
         <CameraRig focus={p.focus} />
         <Atmosphere atmo={p.atmosphere} shadows={q.shadows} />
-        <Ground forestCount={q.forest} />
-        <Districts selected={p.selectedDistrict} onSelect={p.onSelectDistrict} memoryCount={p.memoryCount} />
+        <ModelSlot url={modelUrl(p.manifest, 'environment/ground.glb')} fallback={<Ground forestCount={q.forest} />} />
+        <Districts selected={p.selectedDistrict} onSelect={p.onSelectDistrict} memoryCount={p.memoryCount} manifest={p.manifest} />
+        {p.exportMode && <ExportHook />}
         <Population maxElves={q.elves} params={sim} selectedElf={p.selectedElf} onSelectElf={p.onSelectElf} />
         <Snow count={q.snow} atmo={p.atmosphere} />
         <Aurora enabled={p.atmosphere.northern_lights} />
