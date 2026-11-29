@@ -13,3 +13,4 @@ frontend/public/favicon.ico
 *.crt
 *.blend1
 assets/procedural/
+dist-release/
