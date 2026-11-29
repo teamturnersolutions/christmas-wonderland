@@ -31,6 +31,27 @@ class Settings(BaseSettings):
 
 settings = Settings()
 
+
+def _persisted(filename: str, make) -> str:
+    """Read a generated value from the data volume, creating it on first run (survives container rebuilds)."""
+    path = settings.data_dir / filename
+    try:
+        if path.exists():
+            return path.read_text(encoding="utf-8").strip()
+        settings.data_dir.mkdir(parents=True, exist_ok=True)
+        value = make()
+        path.write_text(value, encoding="utf-8")
+        path.chmod(0o600)
+        return value
+    except OSError:
+        log.warning("Could not persist %s; using a temporary value.", filename)
+        return make()
+
+
+# Zero-config first run: generate secrets if .env doesn't provide them.
 if not settings.secret_key:
-    log.warning("CW_SECRET_KEY not set; using a random key (admin sessions reset on restart).")
-    settings.secret_key = secrets.token_urlsafe(32)
+    settings.secret_key = _persisted("secret_key.txt", lambda: secrets.token_urlsafe(48))
+if not settings.admin_pin:
+    settings.admin_pin = _persisted("admin_pin.txt", lambda: f"{secrets.randbelow(10**6):06d}")
+    log.warning("CW_ADMIN_PIN not set; using the generated Studio PIN. Show it with: "
+                "docker compose exec api cat /data/admin_pin.txt")
