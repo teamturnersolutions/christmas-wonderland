@@ -1,4 +1,4 @@
-import { NavLink, Route, Routes } from 'react-router-dom'
+import { NavLink, Route, Routes, useMatch } from 'react-router-dom'
 import { Snowfall } from './effects'
 import { useOnline } from './useOnline'
 import HomePage from '../features/home/HomePage'
@@ -19,7 +19,15 @@ const nav = [
 
 export default function App() {
   const online = useOnline()
+  const inExperience = useMatch('/play/:id')
   useWorldSync()
+  if (inExperience) {
+    return (
+      <Routes>
+        <Route path="/play/:id" element={<ExperienceShell />} />
+      </Routes>
+    )
+  }
   return (
     <div className="min-h-dvh flex flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] sm:pb-0">
       <Snowfall />

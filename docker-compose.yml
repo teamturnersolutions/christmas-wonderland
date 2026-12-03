@@ -35,14 +35,10 @@ services:
     env_file:
       - path: .env
         required: false
-    environment:
-      # Blank values in .env would break the Caddyfile, so fall back to safe defaults.
-      CW_LAN_IP: ${CW_LAN_IP:-127.0.0.1}
-      CW_SITE_HOST: ${CW_SITE_HOST:-wonderland.home}
     ports:
-      - "${CW_HTTP_PORT:-80}:80"
-      - "${CW_HTTPS_PORT:-443}:443"
-      - "${CW_HTTPS_PORT:-443}:443/udp"
+      - "0.0.0.0:${CW_HTTP_PORT:-80}:80"
+      - "0.0.0.0:${CW_HTTPS_PORT:-443}:443"
+      - "0.0.0.0:${CW_HTTPS_PORT:-443}:443/udp"
     volumes:
       - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - ./assets/models:/srv-models:ro   # Blender exports, served live at /models

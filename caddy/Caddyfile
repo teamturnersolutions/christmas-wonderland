@@ -1,9 +1,18 @@
 {
 	admin off
+	local_certs
 	# Our own http:// block below handles redirects (and the certificate download).
 	auto_https disable_redirects
-	# Browsers send no SNI when you browse by IP, and inside Docker Caddy can't see the LAN IP, so default to it.
-	default_sni {$CW_LAN_IP:localhost}
+	# Issue internal HTTPS certificates on demand for whatever host/IP the client connects to.
+	on_demand_tls {
+		ask http://127.0.0.1:8081/allow
+	}
+}
+
+# Loopback-only permission endpoint for on_demand_tls.
+:8081 {
+	bind 127.0.0.1
+	respond /allow 200
 }
 
 # Plain HTTP: only offers the local root certificate (public, safe to share) and redirects everything else to HTTPS.
@@ -19,8 +28,10 @@ http:// {
 	}
 }
 
-{$CW_SITE_HOST:wonderland.home}, {$CW_LAN_IP:127.0.0.1}, localhost {
-	tls internal
+https:// {
+	tls {
+		on_demand
+	}
 	encode zstd gzip
 
 	request_body {
