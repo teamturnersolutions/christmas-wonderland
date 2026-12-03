@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wonderland.home/games/schema/experience.schema.json",
+  "title": "Christmas Wonderland Experience Plugin",
+  "description": "Template schema that connects a village space (district) to an interactive side-game or activity served by the games container.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "emoji", "tagline", "district", "entry"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Unique plugin slug, matching the folder under /games/<id>/"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48
+    },
+    "emoji": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8
+    },
+    "tagline": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "category": {
+      "type": "string",
+      "enum": ["music", "arcade", "creative", "story", "puzzle"],
+      "default": "arcade"
+    },
+    "district": {
+      "type": "object",
+      "required": ["id", "name", "actionLabel"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$",
+          "description": "District ID in the 3D village registry"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the village building/space"
+        },
+        "actionLabel": {
+          "type": "string",
+          "description": "Button label shown in the 3D district card"
+        }
+      }
+    },
+    "entry": {
+      "type": "string",
+      "default": "index.html",
+      "description": "Relative HTML entry point inside /games/<id>/"
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["touch", "mouse", "keyboard"]
+      },
+      "default": ["touch", "mouse", "keyboard"]
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "audio": { "type": "boolean", "default": true },
+        "progress": { "type": "boolean", "default": true },
+        "pause": { "type": "boolean", "default": true }
+      }
+    },
+    "config": {
+      "type": "object",
+      "description": "Optional game-specific template parameters (difficulty presets, themes, etc.)",
+      "additionalProperties": true
+    }
+  }
+}

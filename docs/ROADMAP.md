@@ -35,7 +35,12 @@
 - **Performance:** quality tiers (auto-detected, user override, auto-downgrade on low FPS), instanced forest/bulbs, shared materials, GPU snow, zoom-based detail hiding, renders pause when the tab is hidden.
 - **Resilience:** no WebGL / renderer crash / lost GPU context → 2D district map with the same links.
 - **Verified:** headless Chromium (software WebGL) screenshots on desktop and mobile; 10 frontend unit tests.
+- Not yet: loading character GLBs (needs rigged elves, Phase 3).
 ## Blender pipeline (done 2026-11-28)
 - GLB export of the built-in world (`scripts/export-procedural.ps1`), Blender source files + previews (`scripts/blender-setup.ps1`), Wonderland Tools add-on (Export to Wonderland), live `/models` folder with manifest and `?live=1` auto-refresh, per-district/ground overrides with built-in fallback. See [ASSETS.md](ASSETS.md).
 - Verified: 20 assets exported, 19 .blend files + layout built in Blender 5.3, Blender export -> app round trip (Elfis's Hideout).
-- Not yet: loading character GLBs (needs rigged elves, Phase 3).
+## Phase 2 / Side-Game Plugins: Jingle Keys Cottage (2026-12-03)
+- **Games container & JSON schema:** `games/` service (`caddy:2-alpine` on `:8080`, proxied at `/games/*`), `games/schema/experience.schema.json`, `games/manifest.json`, and `games/sdk/wonderland-bridge.js` (`postMessage` bridge for exit, audio sync, progress, pause/resume). See [PLUGINS.md](PLUGINS.md).
+- **Village Experience Manager:** `frontend/src/experiences/` discovers plugins from `/games/manifest.json`, connects them to matching districts in `WonderlandPage` and `WorldFallback`, and hosts them at `/play/:id`.
+- **Jingle Keys Cottage:** added as a 10th district (`jingle_keys`) with an oversized piano-key porch and animated gingerbread mascot, launching **Jingle Keys** (`games/jingle-keys/`: 5 character lanes, 3 modes, *Snowflake Hop* melody, Free Play, Web Audio synth, touch/mouse/keyboard).
+- **Tests:** 14 frontend unit tests pass (including 4 Jingle Keys rhythm engine tests), TypeScript + Vite build pass, plugin JSON manifest validated. Docker Compose build/start pending Docker Desktop running.

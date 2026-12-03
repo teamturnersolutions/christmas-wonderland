@@ -30,10 +30,10 @@ http:// {
 	header {
 		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options "nosniff"
-		X-Frame-Options "DENY"
+		X-Frame-Options "SAMEORIGIN"
 		Referrer-Policy "same-origin"
 		Permissions-Policy "camera=(self), microphone=(), geolocation=()"
-		Content-Security-Policy "default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:; worker-src 'self'; frame-ancestors 'none'"
+		Content-Security-Policy "default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:; frame-src 'self'; worker-src 'self'; frame-ancestors 'self'"
 		-Server
 	}
 
@@ -41,6 +41,11 @@ http:// {
 		reverse_proxy api:8000 {
 			flush_interval -1
 		}
+	}
+
+	# Side-game plugins from the dedicated games container.
+	handle_path /games/* {
+		reverse_proxy games:8080
 	}
 
 	# Blender exports, served live from ./assets/models (no rebuild needed). Missing files are real 404s.

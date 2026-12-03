@@ -250,6 +250,34 @@ function MemoryTree({ count }: { count: number }) {
   )
 }
 
+function JingleKeysCottage() {
+  const mascot = useRef<THREE.Group>(null!)
+  useFrame((s) => {
+    if (mascot.current) mascot.current.position.y = Math.abs(Math.sin(s.clock.elapsedTime * 3.5)) * 0.12
+  })
+  return (
+    <group>
+      <House w={4.4} d={3.6} h={2.8} wall="#8e2a3b" roof="#1f5a3a" door="#f2c14e" position={[0, 0, -0.4]} />
+      <Sign text="JINGLE KEYS" position={[0, 2.35, 1.45]} width={2.6} bg="#0b2b20" fg="#f2c14e" />
+      {/* Oversized outdoor piano-key porch */}
+      <group position={[0, 0.12, 2.05]}>
+        <mesh geometry={GEO.box} material={lambert('#2b1d14')} scale={[2.4, 0.24, 0.9]} castShadow receiveShadow />
+        {[-0.9, -0.45, 0, 0.45, 0.9].map((x, i) => (
+          <mesh key={x} geometry={GEO.box} material={lambert(i % 2 ? '#fef3c7' : '#ffffff')} scale={[0.38, 0.08, 0.72]} position={[x, 0.14, 0.05]} />
+        ))}
+      </group>
+      {/* Cute gingerbread mascot playing a tiny piano outside */}
+      <group ref={mascot} position={[1.9, 0, 2.1]}>
+        <mesh geometry={GEO.cyl} material={lambert('#b86f34')} scale={[0.16, 0.45, 0.12]} position-y={0.35} castShadow />
+        <mesh geometry={GEO.sphere} material={lambert('#b86f34')} scale={0.18} position-y={0.72} castShadow />
+        <mesh geometry={GEO.sphereLo} material={basic('#22c55e')} scale={0.04} position={[0, 0.42, 0.12]} />
+        <mesh geometry={GEO.sphereLo} material={basic('#ef4444')} scale={0.04} position={[0, 0.3, 0.12]} />
+      </group>
+      <CandyCane position={[-1.9, 0, 1.8]} rotation={0.25} scale={0.75} />
+    </group>
+  )
+}
+
 export function Districts({ selected, onSelect, memoryCount, manifest }: {
   selected: DistrictId | null; onSelect: (id: DistrictId) => void; memoryCount: number; manifest: ModelManifest
 }) {
@@ -264,6 +292,7 @@ export function Districts({ selected, onSelect, memoryCount, manifest }: {
       case 'frozen_pond': return <FrozenPond />
       case 'elfis_hideout': return <ElfisHideout />
       case 'memory_tree': return <MemoryTree count={memoryCount} />
+      case 'jingle_keys': return <JingleKeysCottage />
     }
   }
   return (

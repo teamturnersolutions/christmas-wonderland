@@ -16,11 +16,21 @@ services:
     security_opt: ["no-new-privileges:true"]
     expose: ["8000"]
 
+  games:
+    build: ./games
+    restart: unless-stopped
+    volumes:
+      - ./games:/srv/games:ro          # live side-game plugins & JSON schemas
+    security_opt: ["no-new-privileges:true"]
+    expose: ["8080"]
+
   web:
     build: ./frontend
     restart: unless-stopped
     depends_on:
       api:
+        condition: service_healthy
+      games:
         condition: service_healthy
     env_file:
       - path: .env

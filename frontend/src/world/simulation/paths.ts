@@ -56,6 +56,10 @@ const SPOTS: Partial<Record<DistrictId, SpotDef[]>> = {
   ],
   elfis_hideout: [{ dx: 1.6, dz: 0.8, kind: 'play' }],
   memory_tree: [{ dx: -1.4, dz: 0.8, kind: 'work', workers: ['decorator'] }],
+  jingle_keys: [
+    { dx: -1.8, dz: 0.6, kind: 'social' },
+    { dx: 1.8, dz: 0.6, kind: 'play' },
+  ],
 }
 
 export interface PathGraph {

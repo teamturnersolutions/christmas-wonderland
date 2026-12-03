@@ -6,6 +6,7 @@ import ElfisPage from '../features/elfis/ElfisPage'
 import MemoriesPage from '../features/memories/MemoriesPage'
 import StudioPage from '../features/studio/StudioPage'
 import WonderlandPage from '../features/home/WonderlandPage'
+import ExperienceShell from '../experiences/ExperienceShell'
 import { useWorldSync } from '../config/worldStore'
 
 const nav = [
@@ -48,6 +49,7 @@ export default function App() {
           <Route path="/elfis" element={<ElfisPage />} />
           <Route path="/memories" element={<MemoriesPage />} />
           <Route path="/studio" element={<StudioPage />} />
+          <Route path="/play/:id" element={<ExperienceShell />} />
           <Route path="*" element={<p className="text-center">This path leads off the map! <NavLink className="underline" to="/">Back to the Plaza</NavLink></p>} />
         </Routes>
       </main>

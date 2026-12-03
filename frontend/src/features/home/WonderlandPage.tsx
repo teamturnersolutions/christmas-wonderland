@@ -2,6 +2,7 @@ import { Component, Suspense, lazy, useCallback, useEffect, useMemo, useState, t
 import { Link, useSearchParams } from 'react-router-dom'
 import { api } from '../../api/client'
 import { useWorld } from '../../config/worldStore'
+import { useExperiences } from '../../experiences/registry'
 import { WorldFallback } from '../../fallback/WorldFallback'
 import { useModelManifest } from '../../world/assets/manifest'
 import type { Focus } from '../../world/camera/CameraRig'
@@ -57,6 +58,16 @@ export default function WonderlandPage() {
   const exportMode = params.has('export')
   // ?live=1 re-checks for new Blender exports every few seconds (handy while editing models).
   const manifest = useModelManifest(params.has('live'))
+  const experiences = useExperiences()
+
+  // Focus a specific district when returning from an experience (?focus=jingle_keys)
+  useEffect(() => {
+    const f = params.get('focus') as DistrictId | null
+    if (f && DISTRICT_BY_ID[f]) {
+      setSelection(f === 'plaza' ? null : { kind: 'district', id: f })
+      setFocus((prev) => focusOn(f, prev.n + 1))
+    }
+  }, [params])
 
   useEffect(() => {
     api.get<{ entries: unknown[] }>('/memories').then((r) => setMemoryCount(r.entries.length)).catch(() => {})
@@ -92,6 +103,10 @@ export default function WonderlandPage() {
   if (failed) return <WorldFallback reason={failed} />
 
   const district = selection?.kind === 'district' ? DISTRICT_BY_ID[selection.id] : null
+  const districtExp = district ? experiences.find((e) => e.district.id === district.id) : null
+  const districtAction = districtExp
+    ? { label: districtExp.district.actionLabel, to: `/play/${districtExp.id}` }
+    : district?.action
 
   return (
     <div className="fixed inset-x-0 top-14 bottom-[calc(4rem+env(safe-area-inset-bottom))] sm:bottom-0 z-10 bg-pine-950">
@@ -162,7 +177,7 @@ export default function WonderlandPage() {
               <h2 className="font-display text-2xl text-gold-300">{district.name}</h2>
               <p className="text-sm text-snow/80 mt-1">{district.description}</p>
               {district.id === 'memory_tree' && <p className="text-xs text-gold-300 mt-2">{memoryCount} {memoryCount === 1 ? 'memory' : 'memories'} on the tree this season.</p>}
-              {district.action && <Link to={district.action.to} className="inline-block mt-3 rounded-full bg-berry-500 px-5 py-2">{district.action.label}</Link>}
+              {districtAction && <Link to={districtAction.to} className="inline-block mt-3 rounded-full bg-berry-500 px-5 py-2">{districtAction.label}</Link>}
             </>
           )}
           {selection.kind === 'elf' && selection.isElfis && (

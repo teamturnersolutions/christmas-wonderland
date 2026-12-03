@@ -1,0 +1,13 @@
+{
+	admin off
+}
+
+:8080 {
+	root * /srv/games
+	encode zstd gzip
+
+	@meta path *.json
+	header @meta Cache-Control "no-cache"
+
+	file_server
+}

@@ -4,7 +4,7 @@
  */
 export type DistrictId =
   | 'plaza' | 'workshop' | 'toy_factory' | 'market' | 'residential'
-  | 'winter_forest' | 'frozen_pond' | 'elfis_hideout' | 'memory_tree'
+  | 'winter_forest' | 'frozen_pond' | 'elfis_hideout' | 'memory_tree' | 'jingle_keys'
 
 export interface District {
   id: DistrictId
@@ -46,6 +46,8 @@ export const DISTRICTS: District[] = [
   { id: 'memory_tree', name: 'Family Memory Tree', emoji: '📸', position: [12, 22], entrance: 2.6, view: 13,
     description: 'Every family photo becomes an ornament. The tree grows with every memory.',
     action: { label: 'Open Christmas Memories', to: '/memories' } },
+  { id: 'jingle_keys', name: 'Jingle Keys Cottage', emoji: '🎹', position: [21, 0], entrance: 3.4, view: 15,
+    description: 'A musical cottage where Christmas friends dance across oversized piano keys!' },
 ]
 
 export const DISTRICT_BY_ID = Object.fromEntries(DISTRICTS.map((d) => [d.id, d])) as Record<DistrictId, District>

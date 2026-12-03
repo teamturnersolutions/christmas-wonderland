@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Jingle Keys Cottage</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="app" class="shell">
+      <!-- Welcome / Setup Screen -->
+      <section id="screen-menu" class="screen active">
+        <div class="card hero">
+          <div class="badge">🎄 Jingle Keys Cottage</div>
+          <h1>Jingle Keys</h1>
+          <p class="lead">Press the matching piano key when each Christmas friend reaches the golden line!</p>
+
+          <div class="cast" aria-label="Musical characters">
+            <span class="chip" style="--c:#22c55e">🧝 Jingle · C</span>
+            <span class="chip" style="--c:#f59e0b">🍪 Crumb · D</span>
+            <span class="chip" style="--c:#ef4444">🦌 Rudy · E</span>
+            <span class="chip" style="--c:#38bdf8">⛄ Frosty · F</span>
+            <span class="chip" style="--c:#facc15">🎅 Santa · G</span>
+          </div>
+
+          <div class="picker">
+            <label class="label">Song</label>
+            <div id="song-list" class="song-list"></div>
+          </div>
+
+          <div class="picker">
+            <label class="label">Difficulty</label>
+            <div id="mode-list" class="mode-list"></div>
+          </div>
+
+          <div class="actions">
+            <button id="btn-play" class="btn primary">🎹 Play Song!</button>
+            <button id="btn-free" class="btn secondary">✨ Free Play</button>
+          </div>
+          <p id="best-banner" class="best-banner"></p>
+        </div>
+      </section>
+
+      <!-- Gameplay Screen -->
+      <section id="screen-play" class="screen play-screen">
+        <header class="hud">
+          <div class="hud-stat"><span class="hud-lbl">Score</span><strong id="hud-score">0</strong></div>
+          <div class="hud-center">
+            <span id="hud-title" class="hud-song">Snowflake Hop</span>
+            <span id="hud-feedback" class="hud-feedback"></span>
+          </div>
+          <div class="hud-stat"><span class="hud-lbl">Combo</span><strong id="hud-combo">0x</strong></div>
+        </header>
+
+        <div class="stage-wrap">
+          <canvas id="stage"></canvas>
+          <div id="pause-overlay" class="pause-overlay hidden">
+            <div class="card compact">
+              <h2>Paused ❄️</h2>
+              <div class="actions">
+                <button id="btn-resume" class="btn primary">Resume</button>
+                <button id="btn-quit" class="btn secondary">Song Menu</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="piano" class="piano" role="group" aria-label="Piano keys"></div>
+      </section>
+
+      <!-- Results Screen -->
+      <section id="screen-results" class="screen">
+        <div class="card hero">
+          <div id="res-stars" class="stars">⭐⭐⭐</div>
+          <h2 id="res-heading">Bravo!</h2>
+          <p id="res-cheer" class="lead">Frosty and friends loved your music!</p>
+          <div class="stats-grid">
+            <div><span>Score</span><strong id="res-score">0</strong></div>
+            <div><span>Accuracy</span><strong id="res-acc">100%</strong></div>
+            <div><span>Best Combo</span><strong id="res-combo">0x</strong></div>
+          </div>
+          <div class="actions">
+            <button id="btn-replay" class="btn primary">🔁 Play Again</button>
+            <button id="btn-menu" class="btn secondary">🎵 Choose Mode</button>
+            <button id="btn-exit" class="btn ghost">◀ Back to Village</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

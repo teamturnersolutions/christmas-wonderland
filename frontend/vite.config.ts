@@ -29,8 +29,14 @@ export default defineConfig({
       workbox: {
         navigateFallback: '/index.html',
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
-        navigateFallbackDenylist: [/^\/api\//, /^\/models\//],
+        navigateFallbackDenylist: [/^\/api\//, /^\/models\//, /^\/games\//],
         runtimeCaching: [
+          {
+            // Side-game plugins: always check for newer game versions, fall back to cache offline.
+            urlPattern: /\/games\//,
+            handler: 'NetworkFirst',
+            options: { cacheName: 'cw-games', networkTimeoutSeconds: 4, cacheableResponse: { statuses: [200] } },
+          },
           {
             // Blender models: always check for a newer export, fall back to cache offline.
             urlPattern: /\/models\//,
@@ -53,5 +59,5 @@ export default defineConfig({
       },
     }),
   ],
-  server: { proxy: { '/api': { target: 'http://localhost:8000', changeOrigin: true }, '/models': { target: 'https://localhost', secure: false, changeOrigin: true } } },
+  server: { proxy: { '/api': { target: 'http://localhost:8000', changeOrigin: true }, '/models': { target: 'https://localhost', secure: false, changeOrigin: true }, '/games': { target: 'https://localhost', secure: false, changeOrigin: true } } },
 })

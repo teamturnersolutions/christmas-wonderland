@@ -10,7 +10,7 @@ describe('path graph', () => {
   it('connects every district to the plaza', () => {
     const g = buildGraph()
     const districts = new Set(g.nodes.map((n) => n.district))
-    expect(districts.size).toBe(9)
+    expect(districts.size).toBe(10)
     for (const n of g.nodes) expect(findPath(g, 0, n.id).at(-1)).toBe(n.id)
   })
 })
