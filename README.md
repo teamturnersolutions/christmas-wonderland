@@ -54,9 +54,9 @@ network address, builds everything (a few minutes the first time) and prints whe
 ```
 ==> Christmas Wonderland is running!
     On this PC:        https://localhost
-    On phones/tablets: https://192.168.1.50
+    On phones/tablets: https://<Your PC's IP>
     Install the certificate on each device first: http://192.168.1.50/wonderland-root.crt
-    Candy Cane Studio PIN: 482913   (stored in .env)
+    Candy Cane Studio PIN: XXXXXX   (stored in .env)
 ```
 
 > Using plain `docker compose up -d --build`? It works with no configuration at all. Your Studio PIN is
