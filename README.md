@@ -55,7 +55,7 @@ network address, builds everything (a few minutes the first time) and prints whe
 ==> Christmas Wonderland is running!
     On this PC:        https://localhost
     On phones/tablets: https://<Your PC's IP>
-    Install the certificate on each device first: http://192.168.1.50/wonderland-root.crt
+    Install the certificate on each device first: http://<Your PC's IP>/wonderland-root.crt
     Candy Cane Studio PIN: XXXXXX   (stored in .env)
 ```
 
